@@ -31,16 +31,24 @@ else()
         OUTPUT_VARIABLE QT_INSTALL_LIBS
         OUTPUT_STRIP_TRAILING_WHITESPACE
     )
-    message(STATUS "Installing libraries to ${QT_INSTALL_LIBS}")
+
+    set(CUTECOSMIC_PRIVATE_LIBDIR "${QT_INSTALL_LIBS}/cutecosmic" CACHE PATH "Private lib install dir")
+    message(STATUS "Installing libraries to ${CUTECOSMIC_PRIVATE_LIBDIR}")
 
     execute_process(
         COMMAND ${qtpaths_executable} -qt-query QT_INSTALL_PLUGINS
         OUTPUT_VARIABLE QT_INSTALL_PLUGINS
         OUTPUT_STRIP_TRAILING_WHITESPACE
     )
-    message(STATUS "Installing plugins to ${QT_INSTALL_PLUGINS}")
 
-    set(CUTECOSMIC_PRIVATE_LIBDIR "${QT_INSTALL_LIBS}/cutecosmic")
+    set(CUTECOSMIC_PLUGIN_DIR "${QT_INSTALL_PLUGINS}" CACHE PATH "Qt plugin install dir")
+    message(STATUS "Installing plugins to ${CUTECOSMIC_PLUGIN_DIR}")
+
+    if(IS_ABSOLUTE "${CUTECOSMIC_PRIVATE_LIBDIR}")
+        set(CUTECOSMIC_PRIVATE_RPATH "${CUTECOSMIC_PRIVATE_LIBDIR}")
+    else()
+        set(CUTECOSMIC_PRIVATE_RPATH "${CMAKE_INSTALL_PREFIX}/${CUTECOSMIC_PRIVATE_LIBDIR}")
+    endif()
 endif()
 
 add_subdirectory(bindings)

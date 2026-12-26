@@ -27,11 +27,11 @@ set_target_properties(cutecosmicunionplatform PROPERTIES
     OUTPUT_NAME "union-platform-cosmic"
 )
 
-if(QT_INSTALL_PLUGINS)
+if(CUTECOSMIC_PLUGIN_DIR)
     set_target_properties(cutecosmicunionplatform PROPERTIES
         INSTALL_RPATH_USE_LINK_PATH TRUE
-        INSTALL_RPATH ${CUTECOSMIC_PRIVATE_LIBDIR}
+        INSTALL_RPATH ${CUTECOSMIC_PRIVATE_RPATH}
     )
 
-    install(TARGETS cutecosmicunionplatform DESTINATION ${QT_INSTALL_PLUGINS}/union)
+    install(TARGETS cutecosmicunionplatform DESTINATION ${CUTECOSMIC_PLUGIN_DIR}/union)
 endif()
