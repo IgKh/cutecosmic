@@ -18,11 +18,11 @@ qt_add_plugin(cutecosmictheme
 
 target_link_libraries(cutecosmictheme PRIVATE cutecosmiccommon Qt::QuickControls2 Qt::DBus)
 
-if(QT_INSTALL_PLUGINS)
+if(CUTECOSMIC_PLUGIN_DIR)
     set_target_properties(cutecosmictheme PROPERTIES
         INSTALL_RPATH_USE_LINK_PATH TRUE
-        INSTALL_RPATH ${CUTECOSMIC_PRIVATE_LIBDIR}
+        INSTALL_RPATH ${CUTECOSMIC_PRIVATE_RPATH}
     )
 
-    install(TARGETS cutecosmictheme DESTINATION ${QT_INSTALL_PLUGINS}/platformthemes)
+    install(TARGETS cutecosmictheme DESTINATION ${CUTECOSMIC_PLUGIN_DIR}/platformthemes)
 endif()
